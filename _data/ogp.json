@@ -98,5 +98,46 @@
     "title": "AIエージェントのための検索",
     "description": "",
     "image": "https://files.speakerdeck.com/presentations/d95669d7b6f44380bbe9249c7de4cfa0/slide_0.jpg?40076089"
+  },
+  "https://yapcjapan.org/2026tokyo/": {
+    "title": "YAPC::Tokyo 2026",
+    "description": "YAPC::Tokyo 2026は一般社団法人Japan Perl Associationが主催する技術カンファレンスです。",
+    "image": "https://yapcjapan.org/2026tokyo/images/ogimage.png"
+  },
+  "https://decks.gosu.ke/yapc-tokyo-2026/?slide=1&steIp=0": {
+    "title": "IaCツールをつくってわかった、使う側からは見えなかった難しさ — slide 1",
+    "description": "YAPC::Tokyo 2026。Rust製の強く型付けされたIaCツールCarinaをつくって初めて見えた難しさを話す。createの完了、失敗、わからない値、Replace、リソースの同一性、state、公式スキーマ、書いていない属性、APIの選択",
+    "image": "https://decks.gosu.ke/yapc-tokyo-2026/thumb-1.png"
+  },
+  "https://github.com/takatori/yarimochi": null,
+  "https://speakerdeck.com/ninjinkun/user-experience-validator": {
+    "title": "君もユーザー体験バリデーターにならないか？UI品質を向上させるデザイン批評の技術",
+    "description": "仕事や日常でUIに接した際に「なんだか変だな？」と思うことは誰でもあると思います。しかしそのUIになぜ違和感があるのか、どう改善したら良いのかを的確にフィードバックするにはデザイン批評の技術が必要です。従来は主にデザイナー同士で行われていたこの批評ですが、コーディングエージェントによるUI生成が身近にな&amp;hellip;",
+    "image": "https://files.speakerdeck.com/presentations/1b87bf8dad3f4cdf93d8ca89c61cd816/slide_0.jpg?41552787"
+  },
+  "https://x.com/tkmru/status/2126603325651169723?a=JRUboBQdNEw4SzqXnEY&s=20": {
+    "title": "たけまる🦦 (@tkmru) on X",
+    "description": "登壇してました！CloudflareにCTログのNimbusとドキュメントツールのNimbusと2つのNimbusがある件、なぜなのか教えて欲しいです！ #yapcjapan #yapcjapanC",
+    "image": "https://pbs.twimg.com/media/HYM2Xwua0AAWWqQ?format=webp&amp;name=large"
+  },
+  "https://speakerdeck.com/mirakui/20261127-yapc-lt?slide=24": {
+    "title": "CTOからエンジニアへ",
+    "description": "YAPC::Tokyo 2026\r\nhttps://blog.yapcjapan.org/entry/2026/11/13/182428",
+    "image": "https://files.speakerdeck.com/presentations/d70bf49708834911af19b552a304086a/slide_23.jpg?41558630"
+  },
+  "https://speakerdeck.com/fujiwara3/yapc-tokyo2026": {
+    "title": "すべてのものはパッチである / YAPC::Tokyo2026",
+    "description": "YAPC::Tokyo 2026 Day1 Keynote",
+    "image": "https://files.speakerdeck.com/presentations/298b5a1fec514c3892a9d4e59e7bf2cf/slide_0.jpg?41564165"
+  },
+  "https://transformer-dojo.opsbr.dev/": {
+    "title": "Transformer Dojo",
+    "description": "Write a language model by hand, in your own language, in your browser. The model has 5.6M parameters: numbers that were adjusted, a little at a time, until it guessed the next piece of text well.",
+    "image": "https://transformer-dojo.opsbr.dev/og.png"
+  },
+  "https://lestrrat.github.io/slides/yapc-tokyo-2026/?v=2": {
+    "title": "キャリアについて一つだけ伝えるなら",
+    "description": "",
+    "image": "https://lestrrat.github.io/slides/yapc-tokyo-2026/og.png"
   }
 }
