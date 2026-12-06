@@ -42,7 +42,7 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
 
-    if (ogp.image) {
+    if (ogp.image && /^https?:\/\//.test(ogp.image)) {
       var imgWrap = document.createElement("div");
       imgWrap.className = "link-card-image";
       var img = document.createElement("img");

@@ -124,12 +124,13 @@ async function fetchOgp(url) {
     const html = await res.text();
     const ogp = parseOgp(html);
 
-    // 相対パスの画像URLを絶対URLに変換
-    if (ogp.image && !ogp.image.startsWith("http")) {
+    // 相対パスの画像URLを絶対URLに変換し、http(s) 以外のスキームは捨てる
+    if (ogp.image) {
       try {
-        ogp.image = new URL(ogp.image, url).toString();
+        const imageUrl = new URL(ogp.image, url);
+        ogp.image = /^https?:$/.test(imageUrl.protocol) ? imageUrl.toString() : "";
       } catch {
-        // 変換できない場合はそのまま
+        ogp.image = "";
       }
     }
 

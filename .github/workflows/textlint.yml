@@ -12,6 +12,9 @@ on:
       - 'posts/**/*.md'
       - 'README.md'
 
+permissions:
+  contents: read
+
 jobs:
   textlint:
     runs-on: ubuntu-latest
