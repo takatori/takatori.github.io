@@ -13,18 +13,18 @@ permissions:
 jobs:
   ogp-cache:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # actions は改ざん対策のためコミット SHA で固定する（Dependabot が更新する）
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: '24'
 
-      - name: Install dependencies
-        run: npm ci
-
+      # fetch-ogp.mjs は Node.js の標準モジュールしか使わないので npm ci は不要。
+      # 書き込み権限のあるジョブで、サードパーティのパッケージを実行しないようにする。
       - name: Fetch OGP data
         run: npm run fetch-ogp
 
