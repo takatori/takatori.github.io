@@ -24,7 +24,7 @@ IaCツールを実装してみてわかったことの話。ツールを自分�
 手を動かして作ることは今の時代も重要だと思った。riywoさんのTransformer道場にも通じる話で、理解のために実装することの価値はLLM時代でも変わらない。
 
 とりあえず、刺激を受けて理解のために1つOSSを作ってみた。
-https://github.com/takatori/yarimochi
+[takatori/yarimochi](https://github.com/takatori/yarimochi)
 
 ### 君もユーザー体験バリデーターにならないか？UI品質を向上させるデザイン批評の技術
 
