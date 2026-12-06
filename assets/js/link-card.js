@@ -4,7 +4,16 @@
 //   2. <p>https://...</p>               (plain text bare URL)
 //   3. <p><a href="url">text</a></p>    (markdown link alone in paragraph)
 (function () {
-  var data = window.__ogpData;
+  // OGP データは default.html の <script type="application/json" id="ogp-data"> にある。
+  // CSP でインラインスクリプトを禁止しているため、実行ではなく JSON として読む。
+  var dataEl = document.getElementById("ogp-data");
+  if (!dataEl) return;
+  var data;
+  try {
+    data = JSON.parse(dataEl.textContent);
+  } catch (e) {
+    return;
+  }
   if (!data) return;
 
   var paragraphs = document.querySelectorAll(".markdown-body p");
@@ -49,6 +58,10 @@
       img.src = ogp.image;
       img.alt = ogp.title;
       img.loading = "lazy";
+      // 画像が読めないとき（期限切れ・削除など）は壊れた画像を出さずに枠ごと消す
+      img.addEventListener("error", function () {
+        imgWrap.remove();
+      });
       imgWrap.appendChild(img);
       link.appendChild(imgWrap);
     }

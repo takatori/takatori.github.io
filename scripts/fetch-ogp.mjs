@@ -96,10 +96,24 @@ function parseOgp(html) {
   const image = get("og:image") || get("twitter:image") || "";
 
   return {
-    title: title.trim(),
-    description: description.trim(),
-    image: image.trim(),
+    title: decodeEntities(title).trim(),
+    description: decodeEntities(description).trim(),
+    image: decodeEntities(image).trim(),
   };
+}
+
+/** HTML の文字参照（&amp; &#39; &#x2F; など）を元の文字に戻す。
+ *  戻した値は textContent と "<" をエスケープした JSON でしか出力しないので、
+ *  &lt; を "<" に戻しても安全。 */
+const NAMED_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+export function decodeEntities(str) {
+  return str.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, ref) => {
+    if (ref[0] === "#") {
+      const code = ref[1] === "x" || ref[1] === "X" ? parseInt(ref.slice(2), 16) : parseInt(ref.slice(1), 10);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }
+    return NAMED_ENTITIES[ref.toLowerCase()] ?? match;
+  });
 }
 
 /** URL から OGP データを取得 */
@@ -194,4 +208,5 @@ async function main() {
   console.log(`Saved ${Object.keys(cache).length} entries to _data/ogp.json`);
 }
 
-main();
+// import されたときは実行しない（decodeEntities を単体で使えるようにする）
+if (import.meta.url === new URL(`file://${process.argv[1]}`).href) main();
