@@ -109,7 +109,11 @@
     "description": "YAPC::Tokyo 2026。Rust製の強く型付けされたIaCツールCarinaをつくって初めて見えた難しさを話す。createの完了、失敗、わからない値、Replace、リソースの同一性、state、公式スキーマ、書いていない属性、APIの選択",
     "image": "https://decks.gosu.ke/yapc-tokyo-2026/thumb-1.png"
   },
-  "https://github.com/takatori/yarimochi": null,
+  "https://github.com/takatori/yarimochi": {
+    "title": "GitHub - takatori/yarimochi",
+    "description": "Contribute to takatori/yarimochi development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/f177f7205efd62d5cda4a34382a143c8ff348527678b93ca9aafb2c6f38ac905/takatori/yarimochi"
+  },
   "https://speakerdeck.com/ninjinkun/user-experience-validator": {
     "title": "君もユーザー体験バリデーターにならないか？UI品質を向上させるデザイン批評の技術",
     "description": "仕事や日常でUIに接した際に「なんだか変だな？」と思うことは誰でもあると思います。しかしそのUIになぜ違和感があるのか、どう改善したら良いのかを的確にフィードバックするにはデザイン批評の技術が必要です。従来は主にデザイナー同士で行われていたこの批評ですが、コーディングエージェントによるUI生成が身近にな&hellip;",
@@ -139,5 +143,40 @@
     "title": "キャリアについて一つだけ伝えるなら",
     "description": "",
     "image": "https://lestrrat.github.io/slides/yapc-tokyo-2026/og.png"
+  },
+  "https://bering.hatenadiary.com/entry/2026/06/28/105546": {
+    "title": "Lance / LanceDBとは何か - Bering Note – formerly 流沙河鎮",
+    "description": "マルチモーダルAI向けデータフォーマットLanceの仕様を、ファイルフォーマット・テーブルフォーマット・インデックス・カタログの各層にわたって解説します。 Parquet/Icebergとの設計上の違い、ランダムアクセス最適化の仕組み、ベクトル検索インデックスの物理構造、実際のディレクトリ構造の観察、Icebergとの統合の 現状までを扱います。",
+    "image": "https://cdn.image.st-hatena.com/image/scale/6467f587eb743e586f9607cd56b44e0ae58e5b80/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fb%2Fbering%2F20260628%2F20260628105535.png"
+  },
+  "https://www.lancedb.com/blog/lance-file-2-1-smaller-and-simpler#21-were-knocking-out-the-1-2-iop-challenge-anchor": {
+    "title": "Lance File 2.1: Smaller and Simpler",
+    "description": "Explore lance file 2.1: smaller and simpler with practical insights and expert guidance from the LanceDB team.",
+    "image": "https://cdn.prod.website-files.com/69b2da72cae7eea2b0091d5f/6afea201ec8c8a6d9e833510_6afea1989ecae00fd69625ce_og-lance-file-2-1-smaller-and-simpler-1b6b66b1.png"
+  },
+  "https://github.com/lance-format/lance/blob/0134628aa9d3964dabfef3479178c0eb8e0a934c/rust/lance-io/src/utils/tracking_store.rs#L36": {
+    "title": "lance/rust/lance-io/src/utils/tracking_store.rs at 0134628aa9d3964dabfef3479178c0eb8e0a934c · lance-format/lance",
+    "description": "Open Lakehouse Format for Multimodal AI. Convert from Parquet in 2 lines of code for 100x faster random access, vector index, and data versioning. Compatible with Pandas, DuckDB, Polars, Pyarrow, a...",
+    "image": "https://opengraph.githubassets.com/423bf10d7664245a1db92ceee1de80e8eb2de67a667816b09f9cda9e13bdc895/lance-format/lance"
+  },
+  "https://docs.rs/lance-io/15.0.0/lance_io/utils/tracking_store/struct.IOTracker.html": {
+    "title": "IOTracker in lance_io::utils::tracking_store - Rust",
+    "description": "API documentation for the Rust `IOTracker` struct in crate `lance_io`.",
+    "image": ""
+  },
+  "https://docs.rs/object_store/0.14.2/object_store/trait.ObjectStore.html": {
+    "title": "ObjectStore in object_store - Rust",
+    "description": "Universal API for object store services.",
+    "image": ""
+  },
+  "https://huggingface.co/datasets/hotchpotch/JQaRA": {
+    "title": "hotchpotch/JQaRA · Datasets at Hugging Face",
+    "description": "Dataset with 278k rows (Text). Explore, preview and download it on Hugging Face.",
+    "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/datasets/hotchpotch/JQaRA.png"
+  },
+  "https://qiita.com/advent-calendar/2026/search": {
+    "title": "情報検索・検索技術 - Qiita Advent Calendar 2026 - Qiita",
+    "description": "Calendar page for Qiita Advent Calendar 2026 regarding 情報検索・検索技術.",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fcdn.qiita.com%2Fassets%2Fpublic%2Fadvent_calendar%2Fogp%2Fcalendar-ogp-background-f907b2eaac9198c4bcade551ab639962.jpg?ixlib=rb-4.1.1&w=1200&mark-x=144&mark-y=125&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzRkZGRkZGJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1wYWQ9MCZ0eHQtc2l6ZT01NiZ0eHQ9JUU2JTgzJTg1JUU1JUEwJUIxJUU2JUE0JTlDJUU3JUI0JUEyJUUzJTgzJUJCJUU2JUE0JTlDJUU3JUI0JUEyJUU2JThBJTgwJUU4JUExJTkzJTIwQWR2ZW50JTIwQ2FsZW5kYXIlMjAyMDI2Jnc9ODk2Jmg9MzM2JnM9YjkxYmQ4MGZmZTg0MmFmZmZhYzExMzI3ZTIyOWZkNDQ&blend-mode=normal&blend-x=142&blend-y=481&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzRkZGRkZGJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dD0lNDB0YWt1eWFhJnc9ODk2JnM9ZGU1YzkzNzFiNzdjZWM4MjRjODc4ZGZmNzFhMzhkOTg&s=ab74e4848b2426bc6af55e841bf6b665"
   }
 }
