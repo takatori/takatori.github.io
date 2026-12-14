@@ -66,9 +66,9 @@ Claude Code自体の設定は[jsonファイル](https://docs.anthropic.com/ja/do
 
 ### カスタムスラッシュコマンド
 
+[カスタムスラッシュコマンド](https://docs.anthropic.com/en/docs/claude-code/slash-commands#custom-slash-commands)とは、頻繁に使用するプロンプトをMarkdownファイルとして定義し、Clouade Codeで実行できる機能。
+
 [【Claude Codeの活用事例】よく使うカスタムスラッシュコマンド5選！](https://tech.findy.co.jp/entry/2025/07/23/070000)
-
-
 
 ### MCP
 https://docs.anthropic.com/ja/docs/claude-code/mcp
@@ -100,8 +100,10 @@ Kiroのような使用開発駆動をClude Codeで再現する人が出てきた
 ### Serena
 Serenaは、AIエージェント向けのコーディング支援ツール
 [Serena MCPはClaude Codeを救うのか？](https://blog.lai.so/serena/)
+[Claude CodeでMCPツール（Context7、Serena、Cipher）を活用してAIコーディングを次のレベルへ](https://qiita.com/sukimaengineer/items/845ad14a3ec2d3c39930#context7--%E6%9C%80%E6%96%B0%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E3%81%AE%E8%87%AA%E5%8B%95%E5%8F%96%E5%BE%97)
 
 
+[Claudeでmcpにserenaを追加しようとしてハマった話](https://dev.classmethod.jp/articles/20250804-story-about-how-i-got-stuck-trying-to-add-serena-to-mcp-with-claude/)
 
 ### security-review
 https://www.anthropic.com/news/automate-security-reviews-with-claude-code
