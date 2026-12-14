@@ -35,6 +35,19 @@ mkdir posts/20250101-my-new-post
 # Create index.md and place images in the same directory
 ```
 
+### Link Cards (OGP)
+A paragraph that contains only a URL (`https://...`) or only one link (`[text](url)`) is rendered as a link card at build time by `_includes/render-link-cards.html`, using the OGP data cached in `_data/ogp.json`.
+
+```bash
+# After adding URLs to a post, fetch their OGP data locally
+npm run fetch-ogp
+# Review the diff of _data/ogp.json before committing it
+git diff _data/ogp.json
+```
+
+- The OGP cache is updated only locally and reviewed by a human. CI does not fetch or commit it.
+- OGP values come from external sites. Always pass them through `| escape` when rendering, and never put them inside `<script>`.
+
 ## Architecture
 
 ### Directory Structure

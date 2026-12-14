@@ -1,0 +1,48 @@
+{%- comment -%}
+  記事の HTML（include.html）のうち、URL だけの段落をビルド時にリンクカードへ置き換える。
+  対象は _data/ogp.json に OGP データがある URL だけで、次の 2 つの形の段落を置き換える。
+    1. <p>https://...</p>                  （Markdown で行に URL だけを書いた場合）
+    2. <p><a href="https://...">text</a></p>（Markdown で行に [text](url) だけを書いた場合）
+  kramdown は URL の & を &amp; にするので、比較には escape した URL を使う。
+  カードは JavaScript を使わずに HTML として出力する（外部の値を script に入れない）。
+{%- endcomment -%}
+{%- assign link_cards_html = include.html -%}
+{%- for link_cards_entry in site.data.ogp -%}
+  {%- assign link_cards_url = link_cards_entry[0] -%}
+  {%- assign link_cards_ogp = link_cards_entry[1] -%}
+  {%- unless link_cards_ogp and link_cards_ogp.title -%}{%- continue -%}{%- endunless -%}
+  {%- assign link_cards_url_esc = link_cards_url | escape -%}
+  {%- capture link_cards_bare -%}<p>{{ link_cards_url_esc }}</p>{%- endcapture -%}
+  {%- capture link_cards_open -%}<p><a href="{{ link_cards_url_esc }}">{%- endcapture -%}
+  {%- unless link_cards_html contains link_cards_bare or link_cards_html contains link_cards_open -%}{%- continue -%}{%- endunless -%}
+
+  {%- capture link_cards_card -%}{% include link-card.html url=link_cards_url ogp=link_cards_ogp %}{%- endcapture -%}
+
+  {%- comment -%} 1. URL だけの段落 {%- endcomment -%}
+  {%- assign link_cards_html = link_cards_html | replace: link_cards_bare, link_cards_card -%}
+
+  {%- comment -%}
+    2. リンク 1 つだけの段落。リンク文字列は記事ごとに違うので、開きタグで分割して
+    各断片が「文字列</a></p>」で始まるか（段落内にほかの要素がないか）を確かめる。
+  {%- endcomment -%}
+  {%- if link_cards_html contains link_cards_open -%}
+    {%- assign link_cards_parts = link_cards_html | split: link_cards_open -%}
+    {%- capture link_cards_rebuilt -%}
+      {{- link_cards_parts[0] -}}
+      {%- for link_cards_part in link_cards_parts offset: 1 -%}
+        {%- assign link_cards_text = link_cards_part | split: "</a></p>" | first -%}
+        {%- assign link_cards_close = link_cards_text | append: "</a></p>" -%}
+        {%- assign link_cards_head = link_cards_part | slice: 0, link_cards_close.size -%}
+        {%- if link_cards_head == link_cards_close and link_cards_text != "" -%}
+          {%- unless link_cards_text contains "<" -%}
+            {{- link_cards_card -}}{{- link_cards_part | remove_first: link_cards_close -}}
+            {%- continue -%}
+          {%- endunless -%}
+        {%- endif -%}
+        {{- link_cards_open -}}{{- link_cards_part -}}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- assign link_cards_html = link_cards_rebuilt -%}
+  {%- endif -%}
+{%- endfor -%}
+{{- link_cards_html -}}

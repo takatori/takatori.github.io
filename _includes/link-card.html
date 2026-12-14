@@ -1,16 +1,27 @@
+{%- comment -%}
+  リンクカード 1 枚を描画する。
+  引数: url（カードのリンク先）、ogp（_data/ogp.json の値。title / description / image）
+  OGP の値は外部サイトから取得したものなので、出力するときは必ず escape を通す。
+  画像は http(s) の URL だけを使う。
+{%- endcomment -%}
+{%- assign link_card_url_parts = include.url | split: "/" -%}
+{%- assign link_card_image_scheme = "" -%}
+{%- if include.ogp.image contains "://" -%}
+  {%- assign link_card_image_scheme = include.ogp.image | split: "://" | first | downcase -%}
+{%- endif -%}
 <div class="link-card">
-  <a href="{{ include.url }}" target="_blank" rel="noopener noreferrer">
-    {%- if include.image -%}
+  <a href="{{ include.url | escape }}" target="_blank" rel="noopener noreferrer">
+    {%- if link_card_image_scheme == "https" or link_card_image_scheme == "http" -%}
     <div class="link-card-image">
-      <img src="{{ include.image }}" alt="{{ include.title | xml_escape }}" loading="lazy">
+      <img src="{{ include.ogp.image | escape }}" alt="" loading="lazy">
     </div>
     {%- endif -%}
     <div class="link-card-content">
-      <div class="link-card-title">{{ include.title }}</div>
-      {%- if include.description -%}
-      <div class="link-card-description">{{ include.description }}</div>
+      <div class="link-card-title">{{ include.ogp.title | escape }}</div>
+      {%- if include.ogp.description -%}
+      <div class="link-card-description">{{ include.ogp.description | escape }}</div>
       {%- endif -%}
-      <div class="link-card-url">{{ include.url | replace: "https://", "" | replace: "http://", "" | split: "/" | first }}</div>
+      <div class="link-card-url">{{ link_card_url_parts[2] | escape }}</div>
     </div>
   </a>
 </div>

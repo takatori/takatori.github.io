@@ -7,14 +7,6 @@
       {{ content }}
     </div>
     {%- include site-footer.html -%}
-    {%- if site.data.ogp -%}
-    {%- comment -%}
-      OGP データは外部サイトから取得した値なので、"<" を JSON のエスケープ \u003c に置き換えて
-      </script> による script 要素の終了（XSS）を防ぐ。type="application/json" なので実行もされない。
-      注意: ここの \u003c は、バックスラッシュを含む6文字のまま残すこと。
-    {%- endcomment -%}
-    <script type="application/json" id="ogp-data">{{ site.data.ogp | jsonify | replace: "<", "\u003c" }}</script>
-    {%- endif -%}
     <script src="{{ '/assets/js/link-card.js' | relative_url }}" defer></script>
   </body>
 </html>
